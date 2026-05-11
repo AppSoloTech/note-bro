@@ -25,9 +25,8 @@ note-bro/
 
 ## Environment Variables
 
-The backend can use either a single `DATABASE_URL` or separate PostgreSQL
-connection fields. The existing root `.env` is supported for local database
-credentials.
+The backend chooses its database from `RUN_ENV`. The existing root `.env` is
+supported for local and Heroku database credentials.
 
 ### Backend
 
@@ -40,14 +39,18 @@ DB_PORT=5432
 DB_NAME=note_bro
 DB_USER=postgres
 DB_PASSWORD=postgres
+DB_HEROKU=postgres://user:password@host:5432/database
+RUN_ENV=dev
 CLIENT_ORIGIN=http://localhost:5173
 PORT=5000
 ```
 
-For production, prefer:
+Use `RUN_ENV=dev` for the local PostgreSQL fields. Use `RUN_ENV=prod` for the
+Heroku connection string in `DB_HEROKU`:
 
 ```bash
-DATABASE_URL=postgres://user:password@host:5432/database
+DB_HEROKU=postgres://user:password@host:5432/database
+RUN_ENV=prod
 CLIENT_ORIGIN=https://your-app-name.herokuapp.com
 NODE_ENV=production
 ```
@@ -131,6 +134,8 @@ Create the Heroku app and add PostgreSQL:
 heroku create your-app-name
 heroku addons:create heroku-postgresql:essential-0
 heroku config:set NODE_ENV=production
+heroku config:set RUN_ENV=prod
+heroku config:set DB_HEROKU='your-heroku-postgres-connection-string'
 heroku config:set CLIENT_ORIGIN=https://your-app-name.herokuapp.com
 git push heroku main
 ```
