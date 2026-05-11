@@ -1,0 +1,67 @@
+Build a beginner-friendly full-stack Smart Notes App using React, Express, PostgreSQL, and plain CSS.
+
+Prioritize clean structure, readable code, comments where helpful, and documentation for simple setup steps.
+We have a .env that contains our local PostgreSQL connection data. 
+
+App requirements:
+
+Frontend:
+- Use React with Vite.
+- Create a mobile-responsive notes UI.
+- Allow users to create, edit, delete, and search notes.
+- Each note should have:
+  - title
+  - body
+  - category
+  - optional tags
+  - created_at
+  - updated_at
+- Add a dark mode toggle using localStorage.
+- Add simple autosave behavior when editing a note.
+- Use fetch to communicate with the Express API.
+- Store the backend API URL in an environment variable named VITE_API_BASE_URL.
+- Include a clean, beginner-friendly UI with no external UI framework.
+
+Backend:
+- Use Node.js and Express.
+- Use PostgreSQL for persistence.
+- Use pg-promise for database access.
+- Use dotenv for environment variables.
+- Use CORS and allow the frontend origin from an environment variable named CLIENT_ORIGIN.
+- Create REST API routes for:
+  - GET /api/notes
+  - GET /api/notes/:id
+  - POST /api/notes
+  - PUT /api/notes/:id
+  - DELETE /api/notes/:id
+- Support searching notes by title, body, category, or tags using a query parameter:
+  - GET /api/notes?search=example
+- Add a simple health route:
+  - GET /api/health
+
+Database:
+- Create a notes table with:
+  - id as primary key
+  - title
+  - body
+  - category
+  - tags
+  - created_at
+  - updated_at
+- Include a SQL setup file for creating the table.
+- Include a seed file or seed script with a few example notes.
+
+Project structure:
+- Use a client folder for React.
+- Use a server folder for Express.
+- Include separate package.json files if appropriate.
+- Include .env.example files for both frontend and backend.
+- Include a README.md explaining local setup, environment variables, database setup, and deployment.
+
+Deployment considerations:
+- The frontend and the backend will both be deployable to Heroku as one push.
+- Make sure CORS and API base URLs are handled cleanly.
+- Do not hardcode localhost in production code.
+
+Please generate the full project structure and code.
+Update the README.md with local run instructions, required environmant variables, and production push instructions.
